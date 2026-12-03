@@ -4,7 +4,7 @@
 
 ## Dataset provenance
 
-The primary dataset is **EngineFaultDB**, created by its original authors and reused in this study. The engine/test-rig acquisition description is dataset provenance, not a claim that the HyBO team collected a new engine dataset.
+The study uses **EngineFaultDB**, an existing dataset from a C14NE engine test rig. The acquisition setup below describes the work of the original dataset creators.
 
 | Dataset | Source | Scope described in final manuscript |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Dataset licenses and access conditions remain with their providers. No raw obser
 | Emissions | CO, HC, CO2, O2 |
 | Mixture indicators | Lambda, AFR |
 
-The source describes **14 recorded variables including RPM**. Because RPM is the regression target, a future implementation must explicitly remove it from the input matrix. The supplied materials do not establish which remaining predictors survive VIF/PCA processing.
+The source describes **14 recorded variables including RPM**. RPM is the regression target and must be excluded from the input features. The paper does not list the exact features retained after VIF/PCA processing.
 
 ## Original four-condition counts
 
@@ -36,7 +36,7 @@ The source describes **14 recorded variables including RPM**. Because RPM is the
 | Fault type 3 | 14001 |
 | Total | 55999 |
 
-The classification report names the four classes No Fault, Rich Mixture, Lean Mixture, and Low Voltage. This table preserves the manuscript's numbered distribution labels without inventing a code-to-name mapping.
+The classification report names the four classes No Fault, Rich Mixture, Lean Mixture, and Low Voltage. The table above follows the paper's numbered labels; their mapping to fault names is not specified.
 
 ## Reported evaluation protocol
 
@@ -47,7 +47,7 @@ The classification report names the four classes No Fault, Rich Mixture, Lean Mi
 
 ## Reporting points to resolve with a code release
 
-1. **Classification split:** 11,200 is approximately 20% of 55,999, rather than the stated 30% regression test fraction. Do not describe the classification report as a verified 70/30 holdout.
+1. **Classification split:** 11,200 is approximately 20% of 55,999, rather than the stated 30% regression test fraction. The exact classification split needs clarification.
 2. **Cross-validation:** 10-fold prose and cv=3 in Algorithm 1 may refer to different stages; the documents do not fully reconcile them.
 3. **Metric consistency:** some tabulated RMSE values are not the square roots of their associated MSE. For example, the untuned hybrid reports MSE 3842.32 and RMSE 68.79, and TPE reports MSE 4474.95 and RMSE 64.23. All source values are preserved, not silently corrected; raw predictions are needed to reconcile them. BO-GP's MSE 2761.01 is consistent with RMSE approximately 52.54.
 4. **R² comparability:** reported MSE/R² combinations across rows should be checked against common targets, test splits, and metric aggregation before treating every table as a fully verified common-holdout ranking.
@@ -56,4 +56,4 @@ The classification report names the four classes No Fault, Rich Mixture, Lean Mi
 7. **Explainability:** ELI5's supplied image is a contribution table containing a bias term. It does not independently establish a global importance ranking; LIME explanations are local associations, not mechanical causal tests.
 8. **Compute:** qualitative resource comparisons are not a replacement for measured latency, memory, energy, and optimizer budgets on matched hardware.
 
-These notes delimit what can be reproduced from the supplied materials. No experiment has been rerun for this documentation release.
+These details need clarification before the experiments can be reproduced. The repository presents the paper's results; no experiments have been rerun.

@@ -2,7 +2,7 @@
 
 [Back to project](../README.md)
 
-Figures come from the supplied research archive. The final manuscript governs the descriptions. Click an image to inspect its original resolution.
+Figures come from the HyBO research archive, with captions based on the final manuscript. Click an image to view it at full resolution.
 
 ## Dataset acquisition schematic
 
@@ -68,7 +68,7 @@ Figure 9: original local regression explanation; feature contributions for one p
 
 ![Multiclass t-SNE](../assets/multiclass-tsne.png)
 
-Figure 10: exploratory class-structure visualization.
+Figure 10: two-dimensional projection showing class clusters and overlap.
 
 ## Supplementary descriptive analysis
 
@@ -86,5 +86,5 @@ Additional explanation graphic from the source archive, not a numbered figure in
 
 ![Reported metric comparison](../assets/optimizer-results.png)
 
-Repository visualization of the reported Table 4–6 numbers; no new measurements.
+Chart of the values in Tables 4–6.
 

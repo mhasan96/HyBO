@@ -15,7 +15,7 @@ Mehedi Hasan · Aniqua Nusrat Zereen · Jia Uddin
 
 HyBO combines **XGBoost, LightGBM, CatBoost, and Random Forest** in a stacking ensemble for structured engine sensor data. The study compares **Gaussian-process Bayesian optimization (BO-GP)**, **Tree-structured Parzen Estimator (TPE)**, and **Particle Swarm Optimization (PSO)**, then examines predictions with LIME, ELI5, and t-SNE.
 
-This repository documents *HyBO: A Hybrid Ensemble Framework with Bayesian Optimization for Explainable Machine Fault Prediction and Visualization*. It provides methods, reported results, and research figures. **The manuscript PDF and LaTeX source are not distributed here.** No publication or acceptance status is asserted.
+This repository documents *HyBO: A Hybrid Ensemble Framework with Bayesian Optimization for Explainable Machine Fault Prediction and Visualization*. It describes the methods and results and includes the research figures. The manuscript and LaTeX source are not included.
 
 ## At a glance
 
@@ -26,17 +26,17 @@ This repository documents *HyBO: A Hybrid Ensemble Framework with Bayesian Optim
 | Four-class diagnosis | **76% reported accuracy** | No Fault, Rich Mixture, Lean Mixture, Low Voltage |
 | Additional dataset evaluations | **R² 0.940 / 0.959** | Machine Failure Prediction / CWRU Bearing, respectively |
 
-These are study-reported values, not newly reproduced measurements or guarantees of deployed performance. The distinction between detecting a fault and identifying its type matters: Lean Mixture and Low Voltage have reported F1 scores of **0.54** and **0.51**.
+All results are from the study; experiments have not been rerun for this repository. Detecting a fault was easier than identifying its type: Lean Mixture and Low Voltage had F1 scores of **0.54** and **0.51**, respectively.
 
 ![Reported architecture and optimizer comparison](assets/optimizer-results.png)
 
 ## What we developed
 
-1. **A complementary ensemble:** combine three boosting learners with a Random Forest and a learned stacking stage; Algorithm 1 specifies a Ridge final estimator for regression.
-2. **A comparative optimization study:** evaluate the hybrid with BO-GP, TPE, and PSO, alongside standalone regressors and neural/sequence-model baselines.
+1. **A stacking ensemble:** combine three boosting models and a Random Forest, using Ridge regression to combine their RPM predictions.
+2. **Optimizer comparisons:** compare BO-GP, TPE, and PSO, and evaluate the ensemble alongside individual regressors and neural models.
 3. **A sensor-data preparation workflow:** integrity checks, outlier handling, scaling, multicollinearity analysis, transformations, and PCA retaining 95% variance.
 4. **Separate regression and classification analyses:** predict RPM, distinguish healthy from faulty observations, and diagnose four operating conditions.
-5. **An interpretation layer:** local LIME explanations, ELI5 feature contributions, and t-SNE visualization of class overlap.
+5. **Prediction analysis:** use LIME and ELI5 to inspect feature contributions and t-SNE to visualize class overlap.
 6. **Additional benchmark evaluations:** apply the framework to Machine Failure Prediction and the 12 kHz drive-end CWRU bearing subset.
 
 ## How HyBO works
@@ -109,13 +109,13 @@ Local contributions help inspect how a particular prediction depends on engine o
 
 ![Multiclass t-SNE](assets/multiclass-tsne.png)
 
-The visualization supports inspection of class structure and overlap. It is not a separate accuracy metric or proof of physical causation.
+The plot shows how the classes cluster and overlap in a two-dimensional projection.
 
 </td></tr></table>
 
 ## Data and scope
 
-EngineFaultDB contains **55,999 observations and 14 recorded variables**, including RPM, from a C14NE spark-ignition engine test rig. RPM is the regression target; the 14-variable dataset description must not be interpreted as 14 independent input predictors for RPM regression.
+EngineFaultDB contains **55,999 observations and 14 recorded variables**, including RPM, from a C14NE spark-ignition engine test rig. RPM is the regression target, so it is excluded from the input features.
 
 - [EngineFaultDB](https://github.com/Leo-Thomas/EngineFaultDB): primary engine dataset; credit belongs to its original creators.
 - [Machine Failure Prediction](https://www.kaggle.com/datasets/shashanknecrothapa/machine-failure-predictions): additional evaluation.
@@ -125,9 +125,9 @@ See [data, protocol, and reproducibility notes](docs/DATA_AND_EVALUATION.md) for
 
 ## Interpretation and limitations
 
-The strongest demonstrated result is accurate **RPM regression in the reported dataset setting**, alongside binary fault detection. It should not be described as validated remaining-useful-life prediction or a measured reduction in factory downtime. The primary dataset comes from one engine platform; static tabular evaluation does not establish temporal forecasting or transfer to unseen engines.
+HyBO achieved its best results on **RPM regression and binary fault detection** in the evaluated data. The primary dataset comes from one engine platform. Performance on new engines, future operating periods, and remaining-useful-life prediction still needs evaluation.
 
-Some source table entries have MSE/RMSE inconsistencies, and the prose and Algorithm 1 specify different CV settings. Values are preserved as reported, with these issues explained in the [evaluation notes](docs/DATA_AND_EVALUATION.md). The repository does not present qualitative compute labels or literature resource estimates as newly measured latency, energy, or FLOPs.
+Some MSE/RMSE entries and cross-validation settings differ within the paper. The tables retain the original values; the [evaluation notes](docs/DATA_AND_EVALUATION.md) explain what needs clarification. Latency, energy use, and deployment costs have not been measured here.
 
 ## Repository contents
 
@@ -142,6 +142,6 @@ Some source table entries have MSE/RMSE inconsistencies, and the prose and Algor
 
 ## Availability
 
-**Code will be available upon acceptance of the paper.** This repository currently contains research documentation and figures; training code, fitted weights, raw predictions, and experiment logs are not included. No runnable reproduction is claimed.
+**Code will be available upon acceptance of the paper.** This repository contains documentation, figures, and result tables. Training code, model weights, predictions, and experiment logs have not yet been released.
 
 **Contact:** [Mehedi Hasan](https://sites.google.com/view/i-am-mehedi) · [hasanme1@msu.edu](mailto:hasanme1@msu.edu)

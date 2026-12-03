@@ -2,7 +2,7 @@
 
 [Back to project](../README.md)
 
-All values below are transcribed from the final supplied manuscript, not rerun experiments. Tables 4, 5, and 7 also appear in the source archive. Lower MAE/MSE/RMSE and higher R² are preferable. See [reporting notes](DATA_AND_EVALUATION.md) before comparing them.
+The tables below contain the final manuscript's results. Experiments have not been rerun for this repository. Tables 4, 5, and 7 also appear in the source archive. Lower MAE/MSE/RMSE and higher R² are preferable. See [reporting notes](DATA_AND_EVALUATION.md) before comparing them.
 
 ## Regression without optimization — Table 4
 
@@ -62,7 +62,7 @@ The final manuscript Table 6 repeats a subset of these configurations as an abla
 
 [CSV](../results/regression-deep-baselines.csv)
 
-Mamba is a selective state-space model; it is not reclassified here as an attention transformer. No external leaderboard or universal state-of-the-art claim is implied by this within-study comparison.
+These comparisons use the study's experimental setting. They do not establish rankings on external benchmarks. Mamba is a selective state-space model.
 
 ## Binary classification — Table 8
 
@@ -71,7 +71,7 @@ Mamba is a selective state-space model; it is not reclassified here as an attent
 | No Fault | 1.00 | 1.00 | 1.00 | 3229 |
 | Fault | 1.00 | 1.00 | 1.00 | 7971 |
 
-**Reported accuracy: 1.00 on 11,200 test examples.** This is the finite reported test result, not an expected production accuracy.
+**Reported accuracy: 1.00 on 11,200 test examples.** This result applies to the evaluated test set; performance in production has not been established.
 
 ## Multiclass classification — Table 8
 
@@ -82,7 +82,7 @@ Mamba is a selective state-space model; it is not reclassified here as an attent
 | Lean Mixture | 0.55 | 0.53 | 0.54 | 3020 |
 | Low Voltage | 0.50 | 0.53 | 0.51 | 2757 |
 
-**Reported accuracy: 0.76 on 11,200 test examples.** The multiclass confusion matrix has 1,433 Lean Mixture examples assigned to Low Voltage and 1,306 Low Voltage examples assigned to Lean Mixture. This concentrates the main diagnosis limitation in those two classes.
+**Reported accuracy: 0.76 on 11,200 test examples.** The multiclass confusion matrix has 1,433 Lean Mixture examples assigned to Low Voltage and 1,306 Low Voltage examples assigned to Lean Mixture. Most classification errors occur between these two conditions.
 
 ![Confusion matrices](../assets/confusion-matrices.png)
 

@@ -1,3 +1,3 @@
 # Reported metric data
 
-The CSV files transcribe final-manuscript Tables 4, 5, and 7. They are not raw experiment logs. The final PDF and source archive agree on these table values. Preserve reported precision; see ../docs/DATA_AND_EVALUATION.md for MSE/RMSE and evaluation ambiguities. Table 6 repeats selected Table 5 entries.
+The CSV files contain the values from Tables 4, 5, and 7 of the final manuscript, with the original precision retained. They are result summaries, not raw experiment logs. Table 6 repeats selected entries from Table 5. See the [evaluation notes](../docs/DATA_AND_EVALUATION.md) for inconsistencies in MSE/RMSE values and details that need clarification.
