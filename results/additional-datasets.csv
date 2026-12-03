@@ -1,0 +1,3 @@
+dataset,mae,mse,rmse,r2
+Machine Failure Prediction,32.51,5304.21,72.83,0.94
+CWRU Bearing,53.24,5222.95,72.27,0.959

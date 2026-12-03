@@ -1,0 +1,7 @@
+task,class,precision,recall,f1,support
+binary,No Fault,1,1,1,3229
+binary,Fault,1,1,1,7971
+multiclass,No Fault,1,1,1,3229
+multiclass,Rich Mixture,1,1,1,2194
+multiclass,Lean Mixture,0.55,0.53,0.54,3020
+multiclass,Low Voltage,0.5,0.53,0.51,2757
