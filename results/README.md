@@ -1,3 +1,11 @@
-# Reported metric data
+# Results data
 
-The CSV files contain the values from Tables 4, 5, and 7 of the final manuscript, with the original precision retained. They are result summaries, not raw experiment logs. Table 6 repeats selected entries from Table 5. See the [evaluation notes](../docs/DATA_AND_EVALUATION.md) for inconsistencies in MSE/RMSE values and details that need clarification.
+| File | Contents |
+| --- | --- |
+| [regression-unoptimized.csv](regression-unoptimized.csv) | Regression models without hyperparameter optimization |
+| [regression-optimized.csv](regression-optimized.csv) | Optimized models and ensemble configurations |
+| [regression-deep-baselines.csv](regression-deep-baselines.csv) | Neural and sequence-model comparisons |
+| [classification.csv](classification.csv) | Binary and four-class precision, recall, and F1 |
+| [additional-datasets.csv](additional-datasets.csv) | Machine Failure Prediction and CWRU regression results |
+
+Lower MAE, MSE, and RMSE are better; higher R² is better. See the [evaluation notes](../docs/DATA_AND_EVALUATION.md) for metric consistency and split details.

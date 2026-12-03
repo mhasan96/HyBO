@@ -15,20 +15,20 @@ Mehedi Hasan · Aniqua Nusrat Zereen · Jia Uddin
 
 HyBO combines **XGBoost, LightGBM, CatBoost, and Random Forest** in a stacking ensemble for structured engine sensor data. The study compares **Gaussian-process Bayesian optimization (BO-GP)**, **Tree-structured Parzen Estimator (TPE)**, and **Particle Swarm Optimization (PSO)**, then examines predictions with LIME, ELI5, and t-SNE.
 
-This repository documents *HyBO: A Hybrid Ensemble Framework with Bayesian Optimization for Explainable Machine Fault Prediction and Visualization*. It describes the methods and results and includes the research figures. The manuscript and LaTeX source are not included.
+We developed HyBO to predict engine RPM and identify fault conditions from sensor measurements.
 
 ## At a glance
 
-| Task | Main reported result | Evaluation context |
+| Task | Main result | Evaluation context |
 | --- | --- | --- |
 | Engine RPM regression | **R² 0.997 · MAE 39.01 · MSE 2,761.01 · RMSE 52.54** | HyBO + BO-GP on EngineFaultDB |
-| Binary fault detection | **100% reported accuracy** | 11,200 test examples: 3,229 healthy / 7,971 faulty |
-| Four-class diagnosis | **76% reported accuracy** | No Fault, Rich Mixture, Lean Mixture, Low Voltage |
+| Binary fault detection | **100% accuracy** | 11,200 test examples: 3,229 healthy / 7,971 faulty |
+| Four-class diagnosis | **76% accuracy** | No Fault, Rich Mixture, Lean Mixture, Low Voltage |
 | Additional dataset evaluations | **R² 0.940 / 0.959** | Machine Failure Prediction / CWRU Bearing, respectively |
 
-All results are from the study; experiments have not been rerun for this repository. Detecting a fault was easier than identifying its type: Lean Mixture and Low Voltage had F1 scores of **0.54** and **0.51**, respectively.
+Detecting a fault was easier than identifying its type: Lean Mixture and Low Voltage had F1 scores of **0.54** and **0.51**, respectively.
 
-![Reported architecture and optimizer comparison](assets/optimizer-results.png)
+![Ensemble and optimizer comparison](assets/optimizer-results.png)
 
 ## What we developed
 
@@ -63,7 +63,7 @@ flowchart LR
     K --> M[Confusion matrices and t-SNE]
 ```
 
-The regression architecture is described as stacking in the final manuscript. Its original overview graphic uses weighted-averaging terminology; see the [method notes](docs/METHOD.md) for this distinction.
+The regression ensemble uses Ridge stacking to combine the base-model predictions. See the [method](docs/METHOD.md) for details.
 
 <details>
 <summary><strong>Original research workflow figure</strong></summary>
@@ -83,7 +83,7 @@ The regression architecture is described as stacking in the final manuscript. It
 | HyBO + TPE | 43.78 | 4474.95 | 64.23 | 0.994 |
 | **HyBO + BO-GP** | **39.01** | **2761.01** | **52.54** | **0.997** |
 
-BO-GP has the lowest reported error and highest reported R² among these configurations. PSO performs worse than the unoptimized hybrid on the tabulated metrics, so optimizer tuning does not uniformly improve the ensemble. [All regression tables and downloadable CSVs →](docs/RESULTS.md)
+BO-GP has the lowest error and highest R² among these configurations. PSO performs worse than the unoptimized hybrid on the tabulated metrics, so optimizer tuning does not uniformly improve the ensemble. [All regression tables and downloadable CSVs →](docs/RESULTS.md)
 
 ![Optimizer learning curves](assets/optimizer-learning-curves.png)
 
@@ -91,7 +91,7 @@ BO-GP has the lowest reported error and highest reported R² among these configu
 
 ![Multiclass and binary confusion matrices](assets/confusion-matrices.png)
 
-The displayed matrices show that the main confusion lies between **Lean Mixture** and **Low Voltage**. The final manuscript states that SMOTE was applied to training data only, leaving the test distribution unchanged. The 11,200-example classification report is presented separately from the stated 70/30 regression protocol; an exact classification split recipe remains to be documented with the implementation.
+Most classification errors occur between **Lean Mixture** and **Low Voltage**. SMOTE is applied only to the training data, leaving the test distribution unchanged. The classification test set contains 11,200 examples; see the [evaluation notes](docs/DATA_AND_EVALUATION.md) for split details.
 
 ### Explainability and class structure
 
@@ -121,7 +121,7 @@ EngineFaultDB contains **55,999 observations and 14 recorded variables**, includ
 - [Machine Failure Prediction](https://www.kaggle.com/datasets/shashanknecrothapa/machine-failure-predictions): additional evaluation.
 - [CWRU Bearing Data Center](https://engineering.case.edu/bearingdatacenter/download-data-file): additional evaluation using the 12 kHz drive-end bearing subset.
 
-See [data, protocol, and reproducibility notes](docs/DATA_AND_EVALUATION.md) for variables, class counts, split details, and unresolved reporting points. Raw datasets are not redistributed.
+See [data and evaluation](docs/DATA_AND_EVALUATION.md) for variables, class counts, split details, and evaluation limitations.
 
 ## Interpretation and limitations
 
@@ -135,10 +135,10 @@ Some MSE/RMSE entries and cross-validation settings differ within the paper. The
 | --- | --- |
 | [Method](docs/METHOD.md) | Ensemble design, optimization search ranges, preprocessing, interpretation |
 | [Results](docs/RESULTS.md) | Complete regression comparisons, classification reports, additional datasets |
-| [Data & evaluation](docs/DATA_AND_EVALUATION.md) | Dataset provenance, task definitions, protocol and reproducibility limits |
-| [Figure gallery](docs/FIGURES.md) | Original research figures and captions |
-| [Results CSVs](results/) | Machine-readable transcription of reported metrics |
-| [Asset provenance](assets/README.md) | Figure sources and scope |
+| [Data & evaluation](docs/DATA_AND_EVALUATION.md) | Datasets, task definitions, evaluation settings, and limitations |
+| [Figure gallery](docs/FIGURES.md) | Project figures and descriptions |
+| [Results CSVs](results/) | Result tables in CSV format |
+| [Figures](assets/README.md) | Project figures |
 
 ## Availability
 

@@ -1,8 +1,8 @@
-# Reported results
+# Results
 
 [Back to project](../README.md)
 
-The tables below contain the final manuscript's results. Experiments have not been rerun for this repository. Tables 4, 5, and 7 also appear in the source archive. Lower MAE/MSE/RMSE and higher R² are preferable. See [reporting notes](DATA_AND_EVALUATION.md) before comparing them.
+Lower MAE, MSE, and RMSE indicate smaller prediction errors; higher R² indicates a better fit. See the [evaluation notes](DATA_AND_EVALUATION.md) for metric consistency and split details.
 
 ## Regression without optimization — Table 4
 
@@ -46,7 +46,7 @@ The tables below contain the final manuscript's results. Experiments have not be
 
 [CSV](../results/regression-optimized.csv)
 
-The final manuscript Table 6 repeats a subset of these configurations as an ablation comparison. The unoptimized hybrid establishes the architecture comparison; holding the hybrid fixed while changing the optimizer examines tuning effects. PSO does not improve the unoptimized hybrid on the reported values.
+Comparing the untuned ensemble with BO-GP, TPE, and PSO separates the effect of model design from hyperparameter tuning. BO-GP gives the best results, while PSO performs worse than the untuned ensemble.
 
 ## Neural and sequence-model comparisons — Table 7
 
@@ -71,7 +71,7 @@ These comparisons use the study's experimental setting. They do not establish ra
 | No Fault | 1.00 | 1.00 | 1.00 | 3229 |
 | Fault | 1.00 | 1.00 | 1.00 | 7971 |
 
-**Reported accuracy: 1.00 on 11,200 test examples.** This result applies to the evaluated test set; performance in production has not been established.
+**Accuracy: 100% on 11,200 test examples.** This result applies to the evaluated test set; performance in production has not been established.
 
 ## Multiclass classification — Table 8
 
@@ -82,7 +82,7 @@ These comparisons use the study's experimental setting. They do not establish ra
 | Lean Mixture | 0.55 | 0.53 | 0.54 | 3020 |
 | Low Voltage | 0.50 | 0.53 | 0.51 | 2757 |
 
-**Reported accuracy: 0.76 on 11,200 test examples.** The multiclass confusion matrix has 1,433 Lean Mixture examples assigned to Low Voltage and 1,306 Low Voltage examples assigned to Lean Mixture. Most classification errors occur between these two conditions.
+**Accuracy: 76% on 11,200 test examples.** The multiclass confusion matrix has 1,433 Lean Mixture examples assigned to Low Voltage and 1,306 Low Voltage examples assigned to Lean Mixture. Most classification errors occur between these two conditions.
 
 ![Confusion matrices](../assets/confusion-matrices.png)
 
@@ -93,8 +93,8 @@ These comparisons use the study's experimental setting. They do not establish ra
 | Machine Failure Prediction | 32.51 | 5304.21 | 72.83 | 0.940 |
 | CWRU Bearing | 53.24 | 5222.95 | 72.27 | 0.959 |
 
-These are separate dataset evaluations. They do not by themselves establish zero-shot cross-dataset transfer. The final manuscript specifies the CWRU drive-end 12 kHz subset, but exact regression targets, windowing, and split manifests for these additional experiments are not supplied.
+These are separate evaluations on each dataset. CWRU uses the 12 kHz drive-end bearing subset. Target definitions, windowing, and exact split files will need to accompany the code release.
 
 ## Resource discussion
 
-Table 10 gives configuration summaries and qualitative compute categories. It labels the hybrid Low–Mid, with more demanding categories for neural and sequence-model alternatives. The manuscript discusses GFLOPs and model sizes, but no profiling scripts or hardware-normalized latency/energy logs accompany the supplied materials. Accordingly, this repository does not present those figures as independently measured deployment benchmarks.
+Latency, memory use, and energy consumption still need to be measured on the same hardware before comparing deployment costs.

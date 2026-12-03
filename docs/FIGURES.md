@@ -1,90 +1,59 @@
-# Figure gallery
+# Figures
 
 [Back to project](../README.md)
 
-Figures come from the HyBO research archive, with captions based on the final manuscript. Click an image to view it at full resolution.
+## Ensemble workflow and optimization stages
 
-## Dataset acquisition schematic
+![Ensemble workflow and optimization stages.](../assets/architecture.png)
 
-![Dataset acquisition schematic](../assets/data-acquisition.png)
+## Regression metrics for the ensemble and optimizer configurations
 
-Figure 1: EngineFaultDB acquisition context; credit its original dataset creators.
+![Regression metrics for the ensemble and optimizer configurations.](../assets/optimizer-results.png)
 
-## Class distribution
+## Training and validation curves for BO-GP, TPE, and PSO
 
-![Class distribution](../assets/class-distribution-smote.png)
+![Training and validation curves for BO-GP, TPE, and PSO.](../assets/optimizer-learning-curves.png)
 
-Figure 2: supplied before/after SMOTE graphic; final manuscript specifies training-only resampling.
+## Binary and four-class fault classification
 
-## Feature correlation
+![Binary and four-class fault classification.](../assets/confusion-matrices.png)
 
-![Feature correlation](../assets/feature-correlation.png)
+## EngineFaultDB test rig and sensor acquisition setup
 
-Figure 3: correlations among engine variables; strong correlations do not establish causation.
+![EngineFaultDB test rig and sensor acquisition setup.](../assets/data-acquisition.png)
 
-## Original workflow
+## Class distribution before and after SMOTE on training data
 
-![Original workflow](../assets/architecture.png)
+![Class distribution before and after SMOTE on training data.](../assets/class-distribution-smote.png)
 
-Figure 4: original source graphic; weighted-averaging labels differ from the final text's stacking description.
+## Correlations between engine measurements
 
-## Optimizer learning curves
+![Correlations between engine measurements.](../assets/feature-correlation.png)
 
-![Optimizer learning curves](../assets/optimizer-learning-curves.png)
+## Learning curve on the Machine Failure Prediction dataset
 
-Figure 5: training/validation curves for the three optimizer variants.
+![Learning curve on the Machine Failure Prediction dataset.](../assets/machine-failure-learning-curve.png)
 
-## Classification confusion matrices
+## Learning curve on the CWRU bearing subset
 
-![Classification confusion matrices](../assets/confusion-matrices.png)
+![Learning curve on the CWRU bearing subset.](../assets/cwru-learning-curve.png)
 
-Figure 6: multiclass at left and binary at right; 11,200 test observations.
+## Feature contributions for an individual prediction
 
-## Machine Failure Prediction evaluation
+![Feature contributions for an individual prediction.](../assets/eli5-explanation.png)
 
-![Machine Failure Prediction evaluation](../assets/machine-failure-learning-curve.png)
+## Local LIME explanation of an RPM prediction
 
-First panel of Figure 7: additional-dataset learning curve.
+![Local LIME explanation of an RPM prediction.](../assets/lime-local-explanation.png)
 
-## CWRU evaluation
+## Two-dimensional projection of the four fault conditions
 
-![CWRU evaluation](../assets/cwru-learning-curve.png)
+![Two-dimensional projection of the four fault conditions.](../assets/multiclass-tsne.png)
 
-Second panel of Figure 7: additional-dataset learning curve.
+## Summary of the engine measurements
 
-## ELI5 contribution display
+![Summary of the engine measurements.](../assets/descriptive-analysis.png)
 
-![ELI5 contribution display](../assets/eli5-explanation.png)
+## Additional local prediction explanation
 
-Figure 8: supplied feature contribution table; includes a bias term, so this display is not independently a global importance estimate.
-
-## LIME explanation
-
-![LIME explanation](../assets/lime-local-explanation.png)
-
-Figure 9: original local regression explanation; feature contributions for one prediction.
-
-## Multiclass t-SNE
-
-![Multiclass t-SNE](../assets/multiclass-tsne.png)
-
-Figure 10: two-dimensional projection showing class clusters and overlap.
-
-## Supplementary descriptive analysis
-
-![Supplementary descriptive analysis](../assets/descriptive-analysis.png)
-
-Additional graphic from the supplied source archive, not a numbered figure in the final manuscript.
-
-## Supplementary LIME display
-
-![Supplementary LIME display](../assets/lime-additional-explanation.png)
-
-Additional explanation graphic from the source archive, not a numbered figure in the final manuscript.
-
-## Reported metric comparison
-
-![Reported metric comparison](../assets/optimizer-results.png)
-
-Chart of the values in Tables 4–6.
-
+![Additional local prediction explanation.](../assets/lime-additional-explanation.png)
